@@ -194,7 +194,7 @@ export default function JBPage() {
               </svg>
 
               <div className="jb-hero-arch">
-                <img src="/imagenesProyectos/DuquePortada.jpg" alt="JB Estudio Arquitectónico" />
+                <img src="/ImagenesProyectos/DuquePortada.jpg" alt="JB Estudio Arquitectónico" />
               </div>
 
               <span className="jb-hero-ribbon" aria-hidden="true" />
@@ -256,7 +256,7 @@ export default function JBPage() {
             <div className="jb-founder-media jb-founder-reveal">
               <div className="jb-founder-arch">
                 <img
-                  src="/imagenesProyectos/Presentacion.jpeg"
+                  src="/ImagenesProyectos/Presentacion.jpeg"
                   alt="Jorge Benítez Sierra, fundador de JB Estudio Arquitectónico"
                 />
               </div>

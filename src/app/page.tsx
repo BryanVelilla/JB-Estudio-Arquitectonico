@@ -20,11 +20,11 @@ const heroProjects = [
 ];
 
 const projects = [
-  { image: "/Img1.jpg", name: "Casa Umbral", type: "Residencial" },
-  { image: "/Img2.jpg", name: "Patio Vivo", type: "Espacio contemporáneo" },
-  { image: "/Img3.jpg", name: "Casa de Luz", type: "Residencial" },
-  { image: "/Img4.jpg", name: "Horizonte", type: "Arquitectura y paisaje" },
-  { image: "/Img5.jpg", name: "Materia", type: "Diseño arquitectónico" },
+  { image: "/ImagenesProyectos/UnikePortada.jpg", name: "Casa Umbral", type: "Residencial" },
+  { image: "/ImagenesProyectos/RomaPortada.jpg", name: "Patio Vivo", type: "Espacio contemporáneo" },
+  { image: "/ImagenesProyectos/RucartyPortada.jpg", name: "Casa de Luz", type: "Residencial" },
+  { image: "/ImagenesProyectos/DuquePortada.jpg", name: "Horizonte", type: "Arquitectura y paisaje" },
+  { image: "/ImagenesProyectos/IconicPortada.jpg", name: "Materia", type: "Diseño arquitectónico" },
 ];
 
 export default function Home() {

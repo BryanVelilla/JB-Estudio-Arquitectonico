@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Container from "./Container";
 import Button from "../ui/Button";
+import BrandLogo from "./BrandLogo";
 
 const NAV_LINKS = [
   { label: "Inicio", href: "/#hero" },
@@ -35,7 +36,7 @@ export default function Navbar() {
         <Container className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-4 group" aria-label="Projects inicio">
             <span className="grid h-14 w-14 place-items-center rounded-full border border-[var(--color-border-strong)] bg-white/[0.03] md:h-16 md:w-16">
-              <img src="/logo.png" alt="" className="h-10 w-10 object-contain md:h-12 md:w-12" />
+              <BrandLogo />
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-title text-[1.25rem] uppercase text-[var(--color-text-main)] transition-colors duration-300 group-hover:text-[var(--color-accent)] md:text-[1.45rem]">

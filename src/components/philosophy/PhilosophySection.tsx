@@ -45,7 +45,7 @@ export default function PhilosophySection() {
           <div className="lg:col-span-8">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] border border-[var(--color-border)] shadow-[var(--shadow-cinematic)]">
               <img
-                src="/Img1.jpg"
+                src="/ImagenesProyectos/UnikePortada.jpg"
                 alt="Interior arquitectonico de alta gama"
                 className="h-full w-full object-cover opacity-85 grayscale-[20%] transition duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03] hover:opacity-100 hover:grayscale-0"
               />
