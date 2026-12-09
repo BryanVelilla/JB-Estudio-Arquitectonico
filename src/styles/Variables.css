@@ -1,0 +1,56 @@
+:root {
+  /* Warm bone studio palette */
+  --color-background: #F2E9DA;
+  --color-background-soft: #E7D8C2;
+  --color-surface: #FFF8EC;
+  --color-surface-elevated: #F8EFDF;
+  --color-panel: rgba(255, 248, 236, 0.78);
+  --color-accent: #7B0205;
+  --color-accent-strong: #4F0103;
+  --color-ember: #A30B10;
+  --color-metallic: #7B0205;
+  --color-text-main: #1A1410;
+  --color-text-secondary: #5E5348;
+  --color-text-muted: #8B7D6D;
+  --color-border: rgba(26, 20, 16, 0.12);
+  --color-border-strong: rgba(26, 20, 16, 0.22);
+  --shadow-cinematic: 0 34px 90px rgba(74, 48, 30, 0.18);
+  --shadow-panel: 0 20px 60px rgba(74, 48, 30, 0.12);
+
+  /* Legacy aliases used by older components */
+  --color-obsidian: var(--color-background);
+  --color-crimson: var(--color-accent);
+  --color-crimson-light: #A30B10;
+  --color-crimson-dark: var(--color-accent-strong);
+  --color-bone: var(--color-text-main);
+  --color-slate: var(--color-text-secondary);
+  --color-ash: var(--color-surface-elevated);
+
+  /* Typography Scale */
+  --font-headline-stack: var(--font-headline), Syne, system-ui, sans-serif;
+  --font-body-stack: var(--font-body-family), "Hanken Grotesk", Inter, system-ui, sans-serif;
+  --font-label-stack: var(--font-label), "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --font-body: var(--font-body-stack);
+  --font-display: var(--font-headline-stack);
+  --text-display: clamp(4.5rem, 11vw, 10.5rem);
+  --text-hero: clamp(3.25rem, 8vw, 8.5rem);
+  --text-title: clamp(2.5rem, 5.4vw, 5.75rem);
+  --text-subtitle: clamp(1.05rem, 1.6vw, 1.35rem);
+  --text-body: clamp(0.98rem, 1.05vw, 1.08rem);
+  --text-caption: 0.875rem;
+
+  /* Spacing */
+  --section-padding: clamp(96px, 13vw, 180px);
+  --container-padding: clamp(1.25rem, 4.6vw, 5.5rem);
+
+  /* Transitions */
+  --transition-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-nav: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
