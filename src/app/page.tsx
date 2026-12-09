@@ -9,14 +9,14 @@ import ServicesSection from "@/components/services/ServicesSection";
 import SiteFooter from "@/components/layout/SiteFooter";
 
 const heroProjects = [
-  { image: "/imagenesProyectos/BunkerPortada.jpg", name: "Bunker", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/CrazyPortada.jpg", name: "Crazy", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/DuquePortada.jpg", name: "Duque", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/IconicPortada.jpg", name: "Iconic", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/PupilosPortada.jpg", name: "Pupilos", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/RomaPortada.jpg", name: "Roma", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/RucartyPortada.jpg", name: "Rucarty", type: "Proyecto arquitectónico" },
-  { image: "/imagenesProyectos/UnikePortada.jpg", name: "Unike", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/BunkerPortada.jpg", name: "Bunker", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/CrazyPortada.jpg", name: "Crazy", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/DuquePortada.jpg", name: "Duque", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/IconicPortada.jpg", name: "Iconic", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/PupilosPortada.jpg", name: "Pupilos", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/RomaPortada.jpg", name: "Roma", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/RucartyPortada.jpg", name: "Rucarty", type: "Proyecto arquitectónico" },
+  { image: "/ImagenesProyectos/UnikePortada.jpg", name: "Unike", type: "Proyecto arquitectónico" },
 ];
 
 const projects = [
