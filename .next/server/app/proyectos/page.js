@@ -89,6 +89,105 @@ module.exports = require("next/dist/compiled/next-server/app-page.runtime.dev.js
 
 /***/ }),
 
+/***/ "undici":
+/*!*************************!*\
+  !*** external "undici" ***!
+  \*************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("undici");
+
+/***/ }),
+
+/***/ "assert":
+/*!*************************!*\
+  !*** external "assert" ***!
+  \*************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("assert");
+
+/***/ }),
+
+/***/ "buffer":
+/*!*************************!*\
+  !*** external "buffer" ***!
+  \*************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("buffer");
+
+/***/ }),
+
+/***/ "child_process":
+/*!********************************!*\
+  !*** external "child_process" ***!
+  \********************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("child_process");
+
+/***/ }),
+
+/***/ "events":
+/*!*************************!*\
+  !*** external "events" ***!
+  \*************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("events");
+
+/***/ }),
+
+/***/ "fs":
+/*!*********************!*\
+  !*** external "fs" ***!
+  \*********************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("fs");
+
+/***/ }),
+
+/***/ "node:buffer":
+/*!******************************!*\
+  !*** external "node:buffer" ***!
+  \******************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:buffer");
+
+/***/ }),
+
+/***/ "node:crypto":
+/*!******************************!*\
+  !*** external "node:crypto" ***!
+  \******************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:crypto");
+
+/***/ }),
+
+/***/ "node:events":
+/*!******************************!*\
+  !*** external "node:events" ***!
+  \******************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:events");
+
+/***/ }),
+
 /***/ "node:fs/promises":
 /*!***********************************!*\
   !*** external "node:fs/promises" ***!
@@ -97,6 +196,28 @@ module.exports = require("next/dist/compiled/next-server/app-page.runtime.dev.js
 
 "use strict";
 module.exports = require("node:fs/promises");
+
+/***/ }),
+
+/***/ "node:http":
+/*!****************************!*\
+  !*** external "node:http" ***!
+  \****************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:http");
+
+/***/ }),
+
+/***/ "node:https":
+/*!*****************************!*\
+  !*** external "node:https" ***!
+  \*****************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:https");
 
 /***/ }),
 
@@ -111,6 +232,28 @@ module.exports = require("node:path");
 
 /***/ }),
 
+/***/ "node:util":
+/*!****************************!*\
+  !*** external "node:util" ***!
+  \****************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("node:util");
+
+/***/ }),
+
+/***/ "os":
+/*!*********************!*\
+  !*** external "os" ***!
+  \*********************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("os");
+
+/***/ }),
+
 /***/ "path":
 /*!***********************!*\
   !*** external "path" ***!
@@ -122,6 +265,17 @@ module.exports = require("path");
 
 /***/ }),
 
+/***/ "stream":
+/*!*************************!*\
+  !*** external "stream" ***!
+  \*************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("stream");
+
+/***/ }),
+
 /***/ "url":
 /*!**********************!*\
   !*** external "url" ***!
@@ -130,6 +284,17 @@ module.exports = require("path");
 
 "use strict";
 module.exports = require("url");
+
+/***/ }),
+
+/***/ "util":
+/*!***********************!*\
+  !*** external "util" ***!
+  \***********************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("util");
 
 /***/ }),
 
@@ -316,7 +481,7 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpac
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   getUploadedProjects: () => (/* binding */ getUploadedProjects),\n/* harmony export */   saveProject: () => (/* binding */ saveProject)\n/* harmony export */ });\n/* harmony import */ var server_only__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! server-only */ \"(rsc)/./node_modules/next/dist/compiled/server-only/empty.js\");\n/* harmony import */ var server_only__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(server_only__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var node_fs_promises__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! node:fs/promises */ \"node:fs/promises\");\n/* harmony import */ var node_fs_promises__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(node_fs_promises__WEBPACK_IMPORTED_MODULE_1__);\n/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! node:path */ \"node:path\");\n/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(node_path__WEBPACK_IMPORTED_MODULE_2__);\n\n\n\nconst STORE_DIR = node_path__WEBPACK_IMPORTED_MODULE_2___default().join(process.cwd(), \"data\");\nconst STORE_FILE = node_path__WEBPACK_IMPORTED_MODULE_2___default().join(STORE_DIR, \"projects.json\");\nasync function getUploadedProjects() {\n    try {\n        return JSON.parse((await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_1__.readFile)(STORE_FILE, \"utf8\")).replace(/^\\uFEFF/, \"\"));\n    } catch (error) {\n        if (error.code === \"ENOENT\") return [];\n        throw error;\n    }\n}\nasync function saveProject(project) {\n    await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_1__.mkdir)(STORE_DIR, {\n        recursive: true\n    });\n    const projects = await getUploadedProjects();\n    projects.unshift(project);\n    await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_1__.writeFile)(STORE_FILE, JSON.stringify(projects, null, 2), \"utf8\");\n}\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiKHJzYykvLi9zcmMvbGliL3Byb2plY3RTdG9yZS50cyIsIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7OztBQUFxQjtBQUN5QztBQUNqQztBQUc3QixNQUFNSSxZQUFZRCxxREFBUyxDQUFDRyxRQUFRQyxHQUFHLElBQUk7QUFDM0MsTUFBTUMsYUFBYUwscURBQVMsQ0FBQ0MsV0FBVztBQUVqQyxlQUFlSztJQUNwQixJQUFJO1FBQUUsT0FBT0MsS0FBS0MsS0FBSyxDQUFDLENBQUMsTUFBTVYsMERBQVFBLENBQUNPLFlBQVksT0FBTSxFQUFHSSxPQUFPLENBQUMsV0FBVztJQUErQixFQUMvRyxPQUFPQyxPQUFPO1FBQUUsSUFBSSxNQUFpQ0MsSUFBSSxLQUFLLFVBQVUsT0FBTyxFQUFFO1FBQUUsTUFBTUQ7SUFBTztBQUNsRztBQUVPLGVBQWVFLFlBQVlDLE9BQTRCO0lBQzVELE1BQU1oQix1REFBS0EsQ0FBQ0ksV0FBVztRQUFFYSxXQUFXO0lBQUs7SUFDekMsTUFBTUMsV0FBVyxNQUFNVDtJQUN2QlMsU0FBU0MsT0FBTyxDQUFDSDtJQUNqQixNQUFNZCwyREFBU0EsQ0FBQ00sWUFBWUUsS0FBS1UsU0FBUyxDQUFDRixVQUFVLE1BQU0sSUFBSTtBQUNqRSIsInNvdXJjZXMiOlsid2VicGFjazovL2FyY2gtc3R1ZGlvLy4vc3JjL2xpYi9wcm9qZWN0U3RvcmUudHM/OTg4NyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgXCJzZXJ2ZXItb25seVwiO1xuaW1wb3J0IHsgbWtkaXIsIHJlYWRGaWxlLCB3cml0ZUZpbGUgfSBmcm9tIFwibm9kZTpmcy9wcm9taXNlc1wiO1xuaW1wb3J0IHBhdGggZnJvbSBcIm5vZGU6cGF0aFwiO1xuaW1wb3J0IHR5cGUgeyBQcm9qZWN0Q2F0YWxvZ0VudHJ5IH0gZnJvbSBcIi4vcHJvamVjdENhdGFsb2dcIjtcblxuY29uc3QgU1RPUkVfRElSID0gcGF0aC5qb2luKHByb2Nlc3MuY3dkKCksIFwiZGF0YVwiKTtcbmNvbnN0IFNUT1JFX0ZJTEUgPSBwYXRoLmpvaW4oU1RPUkVfRElSLCBcInByb2plY3RzLmpzb25cIik7XG5cbmV4cG9ydCBhc3luYyBmdW5jdGlvbiBnZXRVcGxvYWRlZFByb2plY3RzKCk6IFByb21pc2U8UHJvamVjdENhdGFsb2dFbnRyeVtdPiB7XG4gIHRyeSB7IHJldHVybiBKU09OLnBhcnNlKChhd2FpdCByZWFkRmlsZShTVE9SRV9GSUxFLCBcInV0ZjhcIikpLnJlcGxhY2UoL15cXHVGRUZGLywgXCJcIikpIGFzIFByb2plY3RDYXRhbG9nRW50cnlbXTsgfVxuICBjYXRjaCAoZXJyb3IpIHsgaWYgKChlcnJvciBhcyBOb2RlSlMuRXJybm9FeGNlcHRpb24pLmNvZGUgPT09IFwiRU5PRU5UXCIpIHJldHVybiBbXTsgdGhyb3cgZXJyb3I7IH1cbn1cblxuZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHNhdmVQcm9qZWN0KHByb2plY3Q6IFByb2plY3RDYXRhbG9nRW50cnkpIHtcbiAgYXdhaXQgbWtkaXIoU1RPUkVfRElSLCB7IHJlY3Vyc2l2ZTogdHJ1ZSB9KTtcbiAgY29uc3QgcHJvamVjdHMgPSBhd2FpdCBnZXRVcGxvYWRlZFByb2plY3RzKCk7XG4gIHByb2plY3RzLnVuc2hpZnQocHJvamVjdCk7XG4gIGF3YWl0IHdyaXRlRmlsZShTVE9SRV9GSUxFLCBKU09OLnN0cmluZ2lmeShwcm9qZWN0cywgbnVsbCwgMiksIFwidXRmOFwiKTtcbn1cbiJdLCJuYW1lcyI6WyJta2RpciIsInJlYWRGaWxlIiwid3JpdGVGaWxlIiwicGF0aCIsIlNUT1JFX0RJUiIsImpvaW4iLCJwcm9jZXNzIiwiY3dkIiwiU1RPUkVfRklMRSIsImdldFVwbG9hZGVkUHJvamVjdHMiLCJKU09OIiwicGFyc2UiLCJyZXBsYWNlIiwiZXJyb3IiLCJjb2RlIiwic2F2ZVByb2plY3QiLCJwcm9qZWN0IiwicmVjdXJzaXZlIiwicHJvamVjdHMiLCJ1bnNoaWZ0Iiwic3RyaW5naWZ5Il0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///(rsc)/./src/lib/projectStore.ts\n");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   getUploadedProjects: () => (/* binding */ getUploadedProjects),\n/* harmony export */   saveProject: () => (/* binding */ saveProject)\n/* harmony export */ });\n/* harmony import */ var server_only__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! server-only */ \"(rsc)/./node_modules/next/dist/compiled/server-only/empty.js\");\n/* harmony import */ var server_only__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(server_only__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _vercel_blob__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @vercel/blob */ \"(rsc)/./node_modules/@vercel/blob/dist/index.js\");\n\n\nconst CATALOG_PATH = \"jb-projects/catalog.json\";\nasync function getUploadedProjects() {\n    const { blobs } = await (0,_vercel_blob__WEBPACK_IMPORTED_MODULE_1__.list)({\n        prefix: CATALOG_PATH,\n        limit: 1\n    });\n    if (!blobs.length) return [];\n    const response = await fetch(blobs[0].url, {\n        cache: \"no-store\"\n    });\n    if (!response.ok) throw new Error(\"No se pudo leer el cat\\xe1logo persistente de proyectos.\");\n    return await response.json();\n}\nasync function saveProject(project) {\n    const projects = await getUploadedProjects();\n    projects.unshift(project);\n    await (0,_vercel_blob__WEBPACK_IMPORTED_MODULE_1__.put)(CATALOG_PATH, JSON.stringify(projects), {\n        access: \"public\",\n        contentType: \"application/json\",\n        allowOverwrite: true,\n        addRandomSuffix: false,\n        cacheControlMaxAge: 60\n    });\n}\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiKHJzYykvLi9zcmMvbGliL3Byb2plY3RTdG9yZS50cyIsIm1hcHBpbmdzIjoiOzs7Ozs7OztBQUFxQjtBQUNvQjtBQUd6QyxNQUFNRSxlQUFlO0FBRWQsZUFBZUM7SUFDcEIsTUFBTSxFQUFFQyxLQUFLLEVBQUUsR0FBRyxNQUFNSixrREFBSUEsQ0FBQztRQUFFSyxRQUFRSDtRQUFjSSxPQUFPO0lBQUU7SUFDOUQsSUFBSSxDQUFDRixNQUFNRyxNQUFNLEVBQUUsT0FBTyxFQUFFO0lBQzVCLE1BQU1DLFdBQVcsTUFBTUMsTUFBTUwsS0FBSyxDQUFDLEVBQUUsQ0FBQ00sR0FBRyxFQUFFO1FBQUVDLE9BQU87SUFBVztJQUMvRCxJQUFJLENBQUNILFNBQVNJLEVBQUUsRUFBRSxNQUFNLElBQUlDLE1BQU07SUFDbEMsT0FBTyxNQUFNTCxTQUFTTSxJQUFJO0FBQzVCO0FBRU8sZUFBZUMsWUFBWUMsT0FBNEI7SUFDNUQsTUFBTUMsV0FBVyxNQUFNZDtJQUN2QmMsU0FBU0MsT0FBTyxDQUFDRjtJQUNqQixNQUFNZixpREFBR0EsQ0FBQ0MsY0FBY2lCLEtBQUtDLFNBQVMsQ0FBQ0gsV0FBVztRQUFFSSxRQUFRO1FBQVVDLGFBQWE7UUFBb0JDLGdCQUFnQjtRQUFNQyxpQkFBaUI7UUFBT0Msb0JBQW9CO0lBQUc7QUFDOUsiLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly9hcmNoLXN0dWRpby8uL3NyYy9saWIvcHJvamVjdFN0b3JlLnRzPzk4ODciXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFwic2VydmVyLW9ubHlcIjtcbmltcG9ydCB7IGxpc3QsIHB1dCB9IGZyb20gXCJAdmVyY2VsL2Jsb2JcIjtcbmltcG9ydCB0eXBlIHsgUHJvamVjdENhdGFsb2dFbnRyeSB9IGZyb20gXCIuL3Byb2plY3RDYXRhbG9nXCI7XG5cbmNvbnN0IENBVEFMT0dfUEFUSCA9IFwiamItcHJvamVjdHMvY2F0YWxvZy5qc29uXCI7XG5cbmV4cG9ydCBhc3luYyBmdW5jdGlvbiBnZXRVcGxvYWRlZFByb2plY3RzKCk6IFByb21pc2U8UHJvamVjdENhdGFsb2dFbnRyeVtdPiB7XG4gIGNvbnN0IHsgYmxvYnMgfSA9IGF3YWl0IGxpc3QoeyBwcmVmaXg6IENBVEFMT0dfUEFUSCwgbGltaXQ6IDEgfSk7XG4gIGlmICghYmxvYnMubGVuZ3RoKSByZXR1cm4gW107XG4gIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goYmxvYnNbMF0udXJsLCB7IGNhY2hlOiBcIm5vLXN0b3JlXCIgfSk7XG4gIGlmICghcmVzcG9uc2Uub2spIHRocm93IG5ldyBFcnJvcihcIk5vIHNlIHB1ZG8gbGVlciBlbCBjYXTDoWxvZ28gcGVyc2lzdGVudGUgZGUgcHJveWVjdG9zLlwiKTtcbiAgcmV0dXJuIGF3YWl0IHJlc3BvbnNlLmpzb24oKSBhcyBQcm9qZWN0Q2F0YWxvZ0VudHJ5W107XG59XG5cbmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzYXZlUHJvamVjdChwcm9qZWN0OiBQcm9qZWN0Q2F0YWxvZ0VudHJ5KSB7XG4gIGNvbnN0IHByb2plY3RzID0gYXdhaXQgZ2V0VXBsb2FkZWRQcm9qZWN0cygpO1xuICBwcm9qZWN0cy51bnNoaWZ0KHByb2plY3QpO1xuICBhd2FpdCBwdXQoQ0FUQUxPR19QQVRILCBKU09OLnN0cmluZ2lmeShwcm9qZWN0cyksIHsgYWNjZXNzOiBcInB1YmxpY1wiLCBjb250ZW50VHlwZTogXCJhcHBsaWNhdGlvbi9qc29uXCIsIGFsbG93T3ZlcndyaXRlOiB0cnVlLCBhZGRSYW5kb21TdWZmaXg6IGZhbHNlLCBjYWNoZUNvbnRyb2xNYXhBZ2U6IDYwIH0pO1xufVxuIl0sIm5hbWVzIjpbImxpc3QiLCJwdXQiLCJDQVRBTE9HX1BBVEgiLCJnZXRVcGxvYWRlZFByb2plY3RzIiwiYmxvYnMiLCJwcmVmaXgiLCJsaW1pdCIsImxlbmd0aCIsInJlc3BvbnNlIiwiZmV0Y2giLCJ1cmwiLCJjYWNoZSIsIm9rIiwiRXJyb3IiLCJqc29uIiwic2F2ZVByb2plY3QiLCJwcm9qZWN0IiwicHJvamVjdHMiLCJ1bnNoaWZ0IiwiSlNPTiIsInN0cmluZ2lmeSIsImFjY2VzcyIsImNvbnRlbnRUeXBlIiwiYWxsb3dPdmVyd3JpdGUiLCJhZGRSYW5kb21TdWZmaXgiLCJjYWNoZUNvbnRyb2xNYXhBZ2UiXSwic291cmNlUm9vdCI6IiJ9\n//# sourceURL=webpack-internal:///(rsc)/./src/lib/projectStore.ts\n");
 
 /***/ }),
 
@@ -338,7 +503,7 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpac
 var __webpack_require__ = require("../../webpack-runtime.js");
 __webpack_require__.C(exports);
 var __webpack_exec__ = (moduleId) => (__webpack_require__(__webpack_require__.s = moduleId))
-var __webpack_exports__ = __webpack_require__.X(0, ["vendor-chunks/next","vendor-chunks/@swc"], () => (__webpack_exec__("(rsc)/./node_modules/next/dist/build/webpack/loaders/next-app-loader.js?name=app%2Fproyectos%2Fpage&page=%2Fproyectos%2Fpage&appPaths=%2Fproyectos%2Fpage&pagePath=private-next-app-dir%2Fproyectos%2Fpage.tsx&appDir=C%3A%5CUsers%5Cmarie%5CProyectoArqJor%5Csrc%5Capp&pageExtensions=tsx&pageExtensions=ts&pageExtensions=jsx&pageExtensions=js&rootDir=C%3A%5CUsers%5Cmarie%5CProyectoArqJor&isDev=true&tsconfigPath=tsconfig.json&basePath=&assetPrefix=&nextConfigOutput=&preferredRegion=&middlewareConfig=e30%3D!")));
+var __webpack_exports__ = __webpack_require__.X(0, ["vendor-chunks/next","vendor-chunks/@swc","vendor-chunks/@vercel","vendor-chunks/jose","vendor-chunks/execa","vendor-chunks/cross-spawn","vendor-chunks/human-signals","vendor-chunks/retry","vendor-chunks/which","vendor-chunks/isexe","vendor-chunks/get-stream","vendor-chunks/async-retry","vendor-chunks/onetime","vendor-chunks/npm-run-path","vendor-chunks/merge-stream","vendor-chunks/throttleit","vendor-chunks/is-stream","vendor-chunks/is-node-process","vendor-chunks/path-key","vendor-chunks/shebang-command","vendor-chunks/strip-final-newline","vendor-chunks/is-buffer","vendor-chunks/mimic-fn","vendor-chunks/shebang-regex"], () => (__webpack_exec__("(rsc)/./node_modules/next/dist/build/webpack/loaders/next-app-loader.js?name=app%2Fproyectos%2Fpage&page=%2Fproyectos%2Fpage&appPaths=%2Fproyectos%2Fpage&pagePath=private-next-app-dir%2Fproyectos%2Fpage.tsx&appDir=C%3A%5CUsers%5Cmarie%5CProyectoArqJor%5Csrc%5Capp&pageExtensions=tsx&pageExtensions=ts&pageExtensions=jsx&pageExtensions=js&rootDir=C%3A%5CUsers%5Cmarie%5CProyectoArqJor&isDev=true&tsconfigPath=tsconfig.json&basePath=&assetPrefix=&nextConfigOutput=&preferredRegion=&middlewareConfig=e30%3D!")));
 module.exports = __webpack_exports__;
 
 })();

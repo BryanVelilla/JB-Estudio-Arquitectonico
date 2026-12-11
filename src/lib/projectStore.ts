@@ -1,19 +1,19 @@
 import "server-only";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { list, put } from "@vercel/blob";
 import type { ProjectCatalogEntry } from "./projectCatalog";
 
-const STORE_DIR = path.join(process.cwd(), "data");
-const STORE_FILE = path.join(STORE_DIR, "projects.json");
+const CATALOG_PATH = "jb-projects/catalog.json";
 
 export async function getUploadedProjects(): Promise<ProjectCatalogEntry[]> {
-  try { return JSON.parse((await readFile(STORE_FILE, "utf8")).replace(/^\uFEFF/, "")) as ProjectCatalogEntry[]; }
-  catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return []; throw error; }
+  const { blobs } = await list({ prefix: CATALOG_PATH, limit: 1 });
+  if (!blobs.length) return [];
+  const response = await fetch(blobs[0].url, { cache: "no-store" });
+  if (!response.ok) throw new Error("No se pudo leer el catálogo persistente de proyectos.");
+  return await response.json() as ProjectCatalogEntry[];
 }
 
 export async function saveProject(project: ProjectCatalogEntry) {
-  await mkdir(STORE_DIR, { recursive: true });
   const projects = await getUploadedProjects();
   projects.unshift(project);
-  await writeFile(STORE_FILE, JSON.stringify(projects, null, 2), "utf8");
+  await put(CATALOG_PATH, JSON.stringify(projects), { access: "public", contentType: "application/json", allowOverwrite: true, addRandomSuffix: false, cacheControlMaxAge: 60 });
 }

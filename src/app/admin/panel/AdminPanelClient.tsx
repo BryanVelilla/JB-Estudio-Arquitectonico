@@ -13,12 +13,19 @@ export default function AdminPanelPage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); const form = event.currentTarget; setBusy(true); setError(""); setSuccess("");
-    const response = await fetch("/api/admin/projects", { method: "POST", body: new FormData(form) });
-    const result = await response.json(); setBusy(false);
+    let response: Response;
+    let result: { error?: string; project?: Project };
+    try {
+      response = await fetch("/api/admin/projects", { method: "POST", body: new FormData(form) });
+      result = await response.json();
+    } catch {
+      setBusy(false); setError("No se pudo conectar con el almacenamiento. Revisa la configuración de Vercel Blob e inténtalo de nuevo."); return;
+    }
+    setBusy(false);
     if (!response.ok) { if (response.status === 401) window.location.assign("/admin"); else setError(result.error ?? "No se pudo guardar el proyecto."); return; }
     setSuccess("Proyecto publicado. Ya aparece en el sitio público.");
     form.reset();
-    setProjects((current) => [result.project, ...current]);
+    if (result.project) setProjects((current) => [result.project!, ...current]);
   }
   async function logout() { await fetch("/api/admin/login", { method: "DELETE" }); window.location.assign("/admin"); }
 
