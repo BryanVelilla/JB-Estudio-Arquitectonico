@@ -10,6 +10,9 @@ export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   if (!isAuthenticated(request)) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !(process.env.VERCEL_OIDC_TOKEN && process.env.BLOB_STORE_ID)) {
+    return NextResponse.json({ error: "El almacenamiento Vercel Blob no está conectado. Configura BLOB_READ_WRITE_TOKEN y vuelve a desplegar." }, { status: 503 });
+  }
   const form = await request.formData();
   const name = String(form.get("name") ?? "").trim();
   const tagline = String(form.get("tagline") ?? "").trim();

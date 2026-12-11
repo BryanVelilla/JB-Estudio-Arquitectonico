@@ -4,7 +4,7 @@
 
 @import "../styles/Variables.css";
 
-:root { --black: #090909; --white: #f5f3ef; --muted: #96938e; --orange: #ff5a12; --gold: #ffc52f; }
+:root { --black: #090909; --white: #f5f3ef; --muted: #96938e; --orange: #ff5a12; --gold: #ffc52f; --font-montserrat: Arial, Helvetica, sans-serif; }
 @font-face { font-family: "Michroma"; src: url("/Michroma_Font_Family_(Fontmirror)/Michroma%20400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
