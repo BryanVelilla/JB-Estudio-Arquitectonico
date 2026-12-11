@@ -7,8 +7,9 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import ArcProjectsCarousel from "@/components/showcase/ArcProjectsCarousel";
 import ServicesSection from "@/components/services/ServicesSection";
 import SiteFooter from "@/components/layout/SiteFooter";
+import type { ProjectCatalogEntry } from "@/lib/projectCatalog";
 
-const heroProjects = [
+const initialHeroProjects = [
   { image: "/ImagenesProyectos/BunkerPortada.jpg", name: "Bunker", type: "Proyecto arquitectónico" },
   { image: "/ImagenesProyectos/CrazyPortada.jpg", name: "Crazy", type: "Proyecto arquitectónico" },
   { image: "/ImagenesProyectos/DuquePortada.jpg", name: "Duque", type: "Proyecto arquitectónico" },
@@ -19,29 +20,42 @@ const heroProjects = [
   { image: "/ImagenesProyectos/UnikePortada.jpg", name: "Unike", type: "Proyecto arquitectónico" },
 ];
 
-const projects = [
-  { image: "/ImagenesProyectos/UnikePortada.jpg", name: "Casa Umbral", type: "Residencial" },
-  { image: "/ImagenesProyectos/RomaPortada.jpg", name: "Patio Vivo", type: "Espacio contemporáneo" },
-  { image: "/ImagenesProyectos/RucartyPortada.jpg", name: "Casa de Luz", type: "Residencial" },
-  { image: "/ImagenesProyectos/DuquePortada.jpg", name: "Horizonte", type: "Arquitectura y paisaje" },
-  { image: "/ImagenesProyectos/IconicPortada.jpg", name: "Materia", type: "Diseño arquitectónico" },
-];
-
 export default function Home() {
+  const [heroProjects, setHeroProjects] = useState(initialHeroProjects);
   const [introState, setIntroState] = useState<"checking" | "playing" | "done">("checking");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    fetch("/api/projects", { cache: "no-store" }).then((response) => response.json()).then((catalog: ProjectCatalogEntry[]) => {
+      if (catalog.length) setHeroProjects(catalog.map((project) => ({ image: project.cover, name: project.name, type: project.tagline, href: `/proyectos/${project.slug}` })));
+    }).catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    const mobileScreen = window.matchMedia("(max-width: 720px)");
+    const skipIntroOnMobile = () => {
+      if (mobileScreen.matches) setIntroState("done");
+    };
+
+    mobileScreen.addEventListener("change", skipIntroOnMobile);
+    if (mobileScreen.matches) {
+      setIntroState("done");
+      return () => mobileScreen.removeEventListener("change", skipIntroOnMobile);
+    }
+
     if (window.sessionStorage.getItem("jdb-intro-seen")) {
       setIntroState("done");
-      return;
+      return () => mobileScreen.removeEventListener("change", skipIntroOnMobile);
     }
     setIntroState("playing");
     const timer = window.setTimeout(() => {
       window.sessionStorage.setItem("jdb-intro-seen", "true");
       setIntroState("done");
     }, 9000);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      mobileScreen.removeEventListener("change", skipIntroOnMobile);
+    };
   }, []);
 
   useEffect(() => {

@@ -37,6 +37,7 @@ export interface Project {
 export interface ContactFormData {
   name: string;
   email: string;
+  phone?: string;
   projectLocation: string;
   establishmentType: string;
   objectives: string;

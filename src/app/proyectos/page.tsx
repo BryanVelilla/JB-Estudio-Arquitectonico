@@ -2,8 +2,12 @@ import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { PROJECT_CATALOG } from "@/lib/projectCatalog";
+import { getUploadedProjects } from "@/lib/projectStore";
 
-export default function ProjectsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProjectsPage() {
+  const projects = [...await getUploadedProjects(), ...PROJECT_CATALOG];
   return (
     <div>
       <SiteHeader active="proyectos" />
@@ -18,7 +22,7 @@ export default function ProjectsPage() {
         <section className="proj-catalog">
           <div className="proj-wrap">
             <div className="proj-grid">
-              {PROJECT_CATALOG.map((project) => (
+              {projects.map((project) => (
                 <Link
                   key={project.slug}
                   href={`/proyectos/${project.slug}`}

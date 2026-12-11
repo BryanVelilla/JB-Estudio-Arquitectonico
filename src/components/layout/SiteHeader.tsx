@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import BrandLogo from "./BrandLogo";
 
 type SiteHeaderProps = {
-  active?: "home" | "jb" | "proyectos";
+  active?: "home" | "jb" | "proyectos" | "contacto";
 };
 
 export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
@@ -39,18 +39,12 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
         <Link href="/#servicios" onClick={() => setMenuOpen(false)}>
           Servicios
         </Link>
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setMenuOpen(false);
-          }}
-        >
+        <Link href="/contacto" className={active === "contacto" ? "is-current" : undefined} onClick={() => setMenuOpen(false)}>
           Contacto
-        </a>
+        </Link>
         <a
           className="nav-contact nav-contact--mobile"
-          href="#contacto"
+          href="/contacto"
           onClick={() => setMenuOpen(false)}
         >
           Hablemos <span>↗</span>
@@ -62,7 +56,7 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
       </Link>
 
       <div className="nav-actions">
-        <a className="nav-contact" href="#contacto">
+        <a className="nav-contact" href="/contacto">
           Hablemos <span>↗</span>
         </a>
       </div>

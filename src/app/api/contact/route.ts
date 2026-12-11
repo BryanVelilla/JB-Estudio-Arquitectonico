@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
     const {
       name,
       email,
+      phone,
       projectLocation,
       establishmentType,
       objectives,
@@ -60,6 +61,10 @@ export async function POST(req: NextRequest) {
             <div class="field">
               <div class="label">Correo Electrónico</div>
               <div class="value">${email}</div>
+            </div>
+            <div class="field">
+              <div class="label">Teléfono</div>
+              <div class="value">${phone || "—"}</div>
             </div>
             <div class="field">
               <div class="label">Ubicación del Proyecto</div>

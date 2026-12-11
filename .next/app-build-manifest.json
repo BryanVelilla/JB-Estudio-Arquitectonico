@@ -11,10 +11,15 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
-    "/jb/page": [
+    "/admin/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/jb/page.js"
+      "static/chunks/app/admin/page.js"
+    ],
+    "/admin/panel/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/admin/panel/page.js"
     ],
     "/proyectos/page": [
       "static/chunks/webpack.js",
@@ -26,10 +31,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/proyectos/[slug]/page.js"
     ],
-    "/_not-found/page": [
+    "/jb/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/_not-found/page.js"
+      "static/chunks/app/jb/page.js"
     ]
   }
 }

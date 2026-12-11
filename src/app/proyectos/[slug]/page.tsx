@@ -3,10 +3,9 @@ import { notFound } from "next/navigation";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { PROJECT_CATALOG } from "@/lib/projectCatalog";
+import { getUploadedProjects } from "@/lib/projectStore";
 
-export function generateStaticParams() {
-  return PROJECT_CATALOG.map((project) => ({ slug: project.slug }));
-}
+export const dynamic = "force-dynamic";
 
 function getMasonrySpan(index: number, total: number): "full" | "wide" | "half" | "narrow" {
   // If an odd tail sits right at the end after a pair, let the final image span full width
@@ -20,12 +19,13 @@ function getMasonrySpan(index: number, total: number): "full" | "wide" | "half" 
   return "half";
 }
 
-export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const index = PROJECT_CATALOG.findIndex((p) => p.slug === params.slug);
+export default async function ProjectDetailPage({ params }: { params: { slug: string } }) {
+  const projects = [...await getUploadedProjects(), ...PROJECT_CATALOG];
+  const index = projects.findIndex((p) => p.slug === params.slug);
   if (index === -1) notFound();
 
-  const project = PROJECT_CATALOG[index];
-  const nextProject = PROJECT_CATALOG[(index + 1) % PROJECT_CATALOG.length];
+  const project = projects[index];
+  const nextProject = projects[(index + 1) % projects.length];
 
   return (
     <div className="pj-page">
