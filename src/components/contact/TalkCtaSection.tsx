@@ -1,14 +1,22 @@
-import Link from "next/link";
+const WHATSAPP_MESSAGE = encodeURIComponent(
+  "Hola, estoy interesado/a en los servicios de JB Estudio Arquitectónico. Quisiera conversar sobre un proyecto."
+);
+const WHATSAPP_URL = `https://wa.me/573053482563?text=${WHATSAPP_MESSAGE}`;
 
 export default function TalkCtaSection() {
   return (
     <section className="talk-cta-section" aria-label="Contacto directo">
       <div className="talk-cta-inner">
         <p className="talk-cta-eyebrow">¿Tienes una idea?</p>
-        <Link href="/contacto" className="talk-cta-btn">
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="talk-cta-btn"
+        >
           <span className="talk-cta-btn__bg" aria-hidden="true" />
           <span className="talk-cta-btn__label">HABLEMOS</span>
-        </Link>
+        </a>
         <p className="talk-cta-sub">
           Cuéntanos qué tienes en mente y la transformamos juntos.
         </p>

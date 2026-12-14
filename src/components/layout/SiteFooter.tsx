@@ -35,9 +35,14 @@ export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
               <em>cobran vida.</em>
             </h2>
 
-            <Link href="/contacto" className="footer-pill-cta">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-pill-cta"
+            >
               HABLEMOS
-            </Link>
+            </a>
 
             <p className="footer-location">
               Barranquilla,
@@ -52,7 +57,9 @@ export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
               <Link href="/proyectos">Proyectos</Link>
               <Link href="/#servicios">Servicios</Link>
               <Link href="/jb">Estudio</Link>
-              <Link href="/contacto">Contacto</Link>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                Contacto
+              </a>
             </div>
 
             <div className="footer-link-col">

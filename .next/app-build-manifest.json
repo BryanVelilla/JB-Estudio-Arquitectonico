@@ -36,11 +36,6 @@
       "static/chunks/main-app.js",
       "static/chunks/app/proyectos/[slug]/page.js"
     ],
-    "/contacto/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/contacto/page.js"
-    ],
     "/_not-found/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",

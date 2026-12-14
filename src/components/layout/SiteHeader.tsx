@@ -8,6 +8,11 @@ type SiteHeaderProps = {
   active?: "home" | "jb" | "proyectos" | "contacto";
 };
 
+const WHATSAPP_MESSAGE = encodeURIComponent(
+  "Hola, estoy interesado/a en los servicios de JB Estudio Arquitectónico. Quisiera conversar sobre un proyecto."
+);
+const WHATSAPP_URL = `https://wa.me/573053482563?text=${WHATSAPP_MESSAGE}`;
+
 export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -20,7 +25,7 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
   }, []);
 
   return (
-    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+    <header className={scrolled || menuOpen ? "site-header is-scrolled" : "site-header"}>
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegación principal">
         <Link
           href="/proyectos"
@@ -39,12 +44,19 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
         <Link href="/#servicios" onClick={() => setMenuOpen(false)}>
           Servicios
         </Link>
-        <Link href="/contacto" className={active === "contacto" ? "is-current" : undefined} onClick={() => setMenuOpen(false)}>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setMenuOpen(false)}
+        >
           Contacto
-        </Link>
+        </a>
         <a
           className="nav-contact nav-contact--mobile"
-          href="/contacto"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => setMenuOpen(false)}
         >
           Hablemos <span>↗</span>
@@ -56,16 +68,22 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
       </Link>
 
       <div className="nav-actions">
-        <a className="nav-contact" href="/contacto">
+        <a
+          className="nav-contact"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Hablemos <span>↗</span>
         </a>
       </div>
 
       <button
-        className="menu-toggle"
+        type="button"
+        className={menuOpen ? "menu-toggle is-open" : "menu-toggle"}
         aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
         aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen((prev) => !prev)}
       >
         <span />
         <span />
