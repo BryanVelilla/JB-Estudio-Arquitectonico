@@ -25,7 +25,15 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
   }, []);
 
   return (
-    <header className={scrolled || menuOpen ? "site-header is-scrolled" : "site-header"}>
+    <header
+      className={[
+        "site-header",
+        scrolled ? "is-scrolled" : "",
+        menuOpen ? "is-menu-open" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegación principal">
         <Link
           href="/proyectos"

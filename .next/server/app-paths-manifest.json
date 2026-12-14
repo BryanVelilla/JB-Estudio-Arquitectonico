@@ -1,9 +1,7 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/jb/page": "app/jb/page.js",
   "/proyectos/[slug]/page": "app/proyectos/[slug]/page.js",
-  "/proyectos/page": "app/proyectos/page.js",
-  "/icon.svg/route": "app/icon.svg/route.js",
-  "/api/projects/route": "app/api/projects/route.js"
+  "/jb/page": "app/jb/page.js",
+  "/proyectos/page": "app/proyectos/page.js"
 }
