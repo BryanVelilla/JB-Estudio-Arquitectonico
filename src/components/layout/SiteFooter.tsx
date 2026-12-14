@@ -1,68 +1,20 @@
-"use client";
-
-import { useState } from "react";
-import BrandLogo from "./BrandLogo";
+import Link from "next/link";
 
 type SiteFooterProps = {
   variant?: "dark" | "light";
 };
 
 export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [projectType, setProjectType] = useState("Diseño arquitectónico");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [feedback, setFeedback] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setStatus("error");
-      setFeedback("Por favor completa nombre, correo y mensaje.");
-      return;
-    }
-
-    setStatus("sending");
-    setFeedback("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          establishmentType: projectType,
-          message: message.trim(),
-        }),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-
-      if (!res.ok) {
-        setStatus("error");
-        setFeedback(data.error ?? "No se pudo enviar el mensaje. Escríbenos directo al correo.");
-        return;
-      }
-
-      setStatus("sent");
-      setFeedback("Mensaje enviado. El arquitecto se pondrá en contacto contigo pronto.");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } catch {
-      setStatus("error");
-      setFeedback("Error de conexión. Intenta nuevamente o escríbenos por correo.");
-    }
-  };
+  const whatsappMessage = encodeURIComponent(
+    "Hola, estoy interesado/a en los servicios de JB Estudio Arquitectónico. Quisiera conversar sobre un proyecto."
+  );
+  const whatsappUrl = `https://wa.me/573053482563?text=${whatsappMessage}`;
 
   return (
     <footer
       className={variant === "light" ? "site-footer site-footer--light" : "site-footer"}
       id="contacto"
     >
-      {/* Architectural skyline transition matching the section above */}
       <div className="footer-skyline" aria-hidden="true">
         <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
           <path
@@ -72,148 +24,55 @@ export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
         </svg>
       </div>
 
-      <div className="footer-container">
-        <div className="footer-columns">
-          {/* Left column: Brand, social circles, email, phone, location */}
-          <div className="footer-info">
-            <a className="footer-brand" href="#inicio" aria-label="Volver al inicio">
-              <BrandLogo />
-            </a>
+      <div className="footer-container footer-container--editorial">
+        <div className="footer-editorial-grid">
+          <div className="footer-editorial-lead">
             <h2>
-              Hablemos de tu
+              El registro de
               <br />
-              <em>próximo proyecto.</em>
+              cómo los espacios
+              <br />
+              <em>cobran vida.</em>
             </h2>
-            <p className="footer-lead">
-              Diseñamos arquitectura con intención y visión estratégica para marcas ganadoras y
-              espacios que perduran.
+
+            <Link href="/contacto" className="footer-pill-cta">
+              HABLEMOS
+            </Link>
+
+            <p className="footer-location">
+              Barranquilla,
+              <br />
+              Colombia
             </p>
-
-            <div className="footer-socials" aria-label="Redes sociales">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.94V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.61V19.5H20.44V13.02Z" />
-                </svg>
-              </a>
-              <a
-                href="https://wa.me/573000000000"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                  <path d="M20 11.5A8.5 8.5 0 0 1 7.6 19L3 20l1.1-4.4A8.5 8.5 0 1 1 20 11.5Z" />
-                  <path d="M9.5 9.5c.3 2 2 3.7 4 4l1.2-1.1 2 .8-.5 1.7c-.7.4-2 .4-3.7-.4a9 9 0 0 1-4.1-4.1c-.8-1.7-.8-3-.4-3.7L9.7 6.7l.8 2-1 1.2Z" />
-                </svg>
-              </a>
-              <a href="mailto:hola@jdbestudio.com" aria-label="Correo electrónico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                  <path d="m4 7 8 6 8-6" />
-                </svg>
-              </a>
-            </div>
-
-            <div className="footer-details">
-              <a href="mailto:hola@jdbestudio.com">hola@jdbestudio.com</a>
-              <a href="tel:+573000000000">+57 300 000 0000</a>
-              <span>Barranquilla · Colombia</span>
-            </div>
           </div>
 
-          {/* Right column: Striking architectural contact form */}
-          <form className="footer-form" onSubmit={handleSubmit} noValidate>
-            <div className="footer-form__head">
-              <h3>Cuéntanos tu proyecto</h3>
-              <p>Agenda una asesoría directa con el arquitecto.</p>
+          <div className="footer-editorial-links">
+            <div className="footer-link-col">
+              <span className="footer-col-title">Menú</span>
+              <Link href="/proyectos">Proyectos</Link>
+              <Link href="/#servicios">Servicios</Link>
+              <Link href="/jb">Estudio</Link>
+              <Link href="/contacto">Contacto</Link>
             </div>
 
-            <div className="footer-form__row">
-              <label>
-                <span>Nombre</span>
-                <input
-                  type="text"
-                  placeholder="Tu nombre"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-              </label>
-              <label>
-                <span>Correo</span>
-                <input
-                  type="email"
-                  placeholder="tu@correo.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </label>
+            <div className="footer-link-col">
+              <span className="footer-col-title">Redes</span>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                Instagram <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                WhatsApp <span aria-hidden="true">↗</span>
+              </a>
             </div>
-
-            <label>
-              <span>Tipo de proyecto</span>
-              <select value={projectType} onChange={(e) => setProjectType(e.target.value)}>
-                <option value="Diseño arquitectónico">Diseño arquitectónico y estructural</option>
-                <option value="Planimetría y Modelado 3D">Planimetría 2D / Modelado 3D</option>
-                <option value="Renderizados">Renderizados fotorrealistas</option>
-                <option value="Construcción">Construcción</option>
-                <option value="Remodelaciones">Remodelaciones</option>
-                <option value="Levantamientos y Locativas">
-                  Levantamientos / Preparaciones locativas
-                </option>
-              </select>
-            </label>
-
-            <label>
-              <span>Mensaje</span>
-              <textarea
-                rows={3}
-                placeholder="Cuéntanos sobre tu espacio, ubicación o idea..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-              />
-            </label>
-
-            <div className="footer-form__actions">
-              <button type="submit" className="footer-submit" disabled={status === "sending"}>
-                {status === "sending" ? "Enviando..." : "Enviar mensaje"} <span>↗</span>
-              </button>
-              {feedback && (
-                <p
-                  className={
-                    status === "error" ? "footer-feedback is-error" : "footer-feedback is-ok"
-                  }
-                >
-                  {feedback}
-                </p>
-              )}
-            </div>
-          </form>
+          </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 JB Estudio Arquitectónico · Todos los derechos reservados</span>
-          <span>Barranquilla, Colombia</span>
-          <a href="#inicio">Volver arriba ↑</a>
+          <span>© 2026 JB Estudio Arquitectónico</span>
+          <a href="mailto:hola@jdbestudio.com">hola@jdbestudio.com</a>
         </div>
       </div>
     </footer>

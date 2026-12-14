@@ -1,13 +1,12 @@
 import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import { PROJECT_CATALOG } from "@/lib/projectCatalog";
-import { getUploadedProjects } from "@/lib/projectStore";
+import { getAllProjects } from "@/lib/projectStore";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
-  const projects = [...await getUploadedProjects(), ...PROJECT_CATALOG];
+  const projects = await getAllProjects();
   return (
     <div>
       <SiteHeader active="proyectos" />

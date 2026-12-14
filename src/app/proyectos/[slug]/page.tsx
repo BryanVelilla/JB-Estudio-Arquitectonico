@@ -2,8 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import { PROJECT_CATALOG } from "@/lib/projectCatalog";
-import { getUploadedProjects } from "@/lib/projectStore";
+import { getAllProjects } from "@/lib/projectStore";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +19,7 @@ function getMasonrySpan(index: number, total: number): "full" | "wide" | "half" 
 }
 
 export default async function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const projects = [...await getUploadedProjects(), ...PROJECT_CATALOG];
+  const projects = await getAllProjects();
   const index = projects.findIndex((p) => p.slug === params.slug);
   if (index === -1) notFound();
 

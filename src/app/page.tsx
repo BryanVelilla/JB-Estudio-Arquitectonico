@@ -6,6 +6,7 @@ import BrandLogo from "@/components/layout/BrandLogo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import ArcProjectsCarousel from "@/components/showcase/ArcProjectsCarousel";
 import ServicesSection from "@/components/services/ServicesSection";
+import TalkCtaSection from "@/components/contact/TalkCtaSection";
 import SiteFooter from "@/components/layout/SiteFooter";
 import type { ProjectCatalogEntry } from "@/lib/projectCatalog";
 
@@ -110,6 +111,8 @@ export default function Home() {
         <ArcProjectsCarousel projects={heroProjects} />
 
         <ServicesSection />
+
+        <TalkCtaSection />
 
         <SiteFooter />
       </main>
