@@ -1,7 +1,7 @@
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hola, estoy interesado/a en los servicios de JB Estudio Arquitectónico. Quisiera conversar sobre un proyecto."
 );
-const WHATSAPP_URL = `https://wa.me/573053482563?text=${WHATSAPP_MESSAGE}`;
+const WHATSAPP_URL = `https://wa.me/573005793962?text=${WHATSAPP_MESSAGE}`;
 
 export default function TalkCtaSection() {
   return (

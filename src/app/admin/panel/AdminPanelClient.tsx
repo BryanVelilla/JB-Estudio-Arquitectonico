@@ -4,13 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 
 type Project = { slug: string; name: string; tagline: string; cover: string; gallery: string[] };
-type View = "dashboard" | "projects" | "edit" | "calendar" | "upload";
+type View = "dashboard" | "projects" | "edit" | "upload";
 
 const navItems: { id: View; label: string; icon: string }[] = [
   { id: "dashboard", label: "Resumen", icon: "⌂" },
   { id: "projects", label: "Proyectos", icon: "◫" },
   { id: "edit", label: "Editar", icon: "✎" },
-  { id: "calendar", label: "Calendario", icon: "▦" },
   { id: "upload", label: "Nuevo", icon: "+" },
 ];
 
@@ -313,13 +312,6 @@ export default function AdminPanelPage() {
                   </div>
                 </section>
               )
-            ) : view === "calendar" ? (
-              <div className="admin-placeholder">
-                <span>▦</span>
-                <h2>Calendario de proyectos</h2>
-                <p>Este espacio queda preparado para organizar fechas, entregas y avances del estudio.</p>
-                <small>PRÓXIMAMENTE</small>
-              </div>
             ) : view === "upload" ? (
               <form className="admin-upload-card" onSubmit={submit}>
                 <div className="admin-upload-heading">
@@ -427,10 +419,10 @@ export default function AdminPanelPage() {
                 )}
               </section>
             ) : (
-              /* DASHBOARD BENTO VIEW (Reference 1) */
+              /* DASHBOARD BENTO VIEW (Componentes reales redistribuidos) */
               <div className="admin-bento">
-                {/* Row 1: Quick Projects | 2 Stacked Gradient Cards | Overall Progress */}
-                <div className="admin-bento-top">
+                {/* Row 1: Quick Projects | Stacked Stat Cards */}
+                <div className="admin-bento-top admin-bento-top--clean">
                   <section className="admin-bento-card admin-quick-projects">
                     <header className="admin-card-head">
                       <h2>Proyectos</h2>
@@ -491,88 +483,9 @@ export default function AdminPanelPage() {
                       </svg>
                     </article>
                   </div>
-
-                  <section className="admin-bento-card admin-progress-card">
-                    <header className="admin-card-head">
-                      <h2>Estado del catálogo</h2>
-                    </header>
-                    <div className="admin-ring-wrap">
-                      <div className="admin-ring">
-                        <span>100%</span>
-                        <small>En línea</small>
-                      </div>
-                    </div>
-                  </section>
                 </div>
 
-                {/* Row 2: Activity Chart | Mini Calendar */}
-                <div className="admin-bento-mid">
-                  <section className="admin-bento-card admin-chart-card">
-                    <header className="admin-card-head">
-                      <div className="admin-chart-legend">
-                        <span><i className="dot-orange" /> Publicaciones</span>
-                        <span><i className="dot-gold" /> Visitas al catálogo</span>
-                      </div>
-                      <span className="admin-date-pill">JB Estudio · 2026</span>
-                    </header>
-                    <svg className="admin-area-chart" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="jbGrad1" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#ff5a12" stopOpacity="0.32" />
-                          <stop offset="100%" stopColor="#ff5a12" stopOpacity="0" />
-                        </linearGradient>
-                        <linearGradient id="jbGrad2" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#ffc52f" stopOpacity="0.28" />
-                          <stop offset="100%" stopColor="#ffc52f" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M0,120 C60,80 100,110 160,65 C220,25 270,95 330,55 C390,18 450,85 560,40 L560,150 L0,150 Z"
-                        fill="url(#jbGrad2)"
-                      />
-                      <path
-                        d="M0,120 C60,80 100,110 160,65 C220,25 270,95 330,55 C390,18 450,85 560,40"
-                        fill="none"
-                        stroke="#ffc52f"
-                        strokeWidth="2.5"
-                      />
-                      <path
-                        d="M0,132 C70,95 120,125 180,82 C240,42 290,112 360,72 C420,38 480,96 560,62 L560,150 L0,150 Z"
-                        fill="url(#jbGrad1)"
-                      />
-                      <path
-                        d="M0,132 C70,95 120,125 180,82 C240,42 290,112 360,72 C420,38 480,96 560,62"
-                        fill="none"
-                        stroke="#ff5a12"
-                        strokeWidth="2.5"
-                      />
-                    </svg>
-                    <div className="admin-chart-days">
-                      <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
-                    </div>
-                  </section>
-
-                  <section className="admin-bento-card admin-cal-card">
-                    <header className="admin-card-head">
-                      <div>
-                        <h2>Calendario</h2>
-                        <small>Agenda del estudio</small>
-                      </div>
-                      <button className="admin-link-btn" onClick={() => setView("calendar")}>
-                        Abrir
-                      </button>
-                    </header>
-                    <div className="admin-cal-grid">
-                      <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
-                      <span className="muted">1</span><span className="muted">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-                      <span>8</span><span>9</span><span>10</span><span className="is-today">11</span><span>12</span><span>13</span><span>14</span>
-                      <span className="is-today">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                      <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-                    </div>
-                  </section>
-                </div>
-
-                {/* Row 3: Recent Activities Table | Studio Status */}
+                {/* Row 2: Recent Projects Table | Studio Status */}
                 <div className="admin-bento-bot">
                   <section className="admin-bento-card">
                     <header className="admin-card-head">

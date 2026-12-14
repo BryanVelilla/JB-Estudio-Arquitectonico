@@ -87,7 +87,7 @@ export default function ServicesSection() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 861px)", () => {
+    mm.add("(min-width: 861px) and (hover: hover)", () => {
       const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
       const tween = gsap.to(track, {
         x: () => -dist(),
@@ -120,6 +120,9 @@ export default function ServicesSection() {
           Tenemos todas las soluciones para las necesidades de tus proyectos, acompañándote desde
           la idea inicial hasta su ejecución final.
         </p>
+        <span className="svc-touch-hint" aria-hidden="true">
+          Desliza para explorar →
+        </span>
       </div>
 
       <div className="svc-viewport" ref={viewRef}>

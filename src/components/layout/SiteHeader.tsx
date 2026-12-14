@@ -5,13 +5,13 @@ import { useEffect, useState } from "react";
 import BrandLogo from "./BrandLogo";
 
 type SiteHeaderProps = {
-  active?: "home" | "jb" | "proyectos" | "contacto";
+  active?: "home" | "jb" | "proyectos";
 };
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hola, estoy interesado/a en los servicios de JB Estudio Arquitectónico. Quisiera conversar sobre un proyecto."
 );
-const WHATSAPP_URL = `https://wa.me/573053482563?text=${WHATSAPP_MESSAGE}`;
+const WHATSAPP_URL = `https://wa.me/573005793962?text=${WHATSAPP_MESSAGE}`;
 
 export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,14 +52,6 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
         <Link href="/#servicios" onClick={() => setMenuOpen(false)}>
           Servicios
         </Link>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setMenuOpen(false)}
-        >
-          Contacto
-        </a>
         <a
           className="nav-contact nav-contact--mobile"
           href={WHATSAPP_URL}

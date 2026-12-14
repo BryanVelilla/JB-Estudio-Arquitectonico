@@ -8,7 +8,7 @@ export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
   const whatsappMessage = encodeURIComponent(
     "Hola, estoy interesado/a en los servicios de JB Estudio Arquitectónico. Quisiera conversar sobre un proyecto."
   );
-  const whatsappUrl = `https://wa.me/573053482563?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/573005793962?text=${whatsappMessage}`;
 
   return (
     <footer
@@ -57,18 +57,16 @@ export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
               <Link href="/proyectos">Proyectos</Link>
               <Link href="/#servicios">Servicios</Link>
               <Link href="/jb">Estudio</Link>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                Contacto
-              </a>
             </div>
 
             <div className="footer-link-col">
               <span className="footer-col-title">Redes</span>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://www.instagram.com/arq.jorgebenitezs/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Instagram <span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                LinkedIn <span aria-hidden="true">↗</span>
               </a>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 WhatsApp <span aria-hidden="true">↗</span>
@@ -79,7 +77,7 @@ export default function SiteFooter({ variant = "dark" }: SiteFooterProps) {
 
         <div className="footer-bottom">
           <span>© 2026 JB Estudio Arquitectónico</span>
-          <a href="mailto:hola@jdbestudio.com">hola@jdbestudio.com</a>
+          <span>+57 300 579 3962</span>
         </div>
       </div>
     </footer>

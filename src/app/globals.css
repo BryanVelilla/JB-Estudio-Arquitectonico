@@ -928,6 +928,10 @@ a { color: inherit; text-decoration: none; }
   gap: 18px;
 }
 
+.admin-bento-top--clean {
+  grid-template-columns: 1.65fr 1fr;
+}
+
 .admin-bento-mid {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
@@ -2238,5 +2242,50 @@ body {
 
   .admin-upload-actions {
     flex-direction: column;
+  }
+}
+
+/* ---------- Servicios: desplazamiento táctil en móvil y tablet ---------- */
+.svc-touch-hint {
+  display: none;
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+@media (max-width: 860px), (hover: none) {
+  .services-section {
+    min-height: auto;
+    padding: 64px 0 48px;
+  }
+
+  .svc-touch-hint {
+    display: inline-block;
+  }
+
+  .svc-viewport {
+    overflow-x: auto;
+    overflow-y: visible;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 20px 0 44px;
+  }
+
+  .svc-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .svc-track {
+    padding: 0 20px;
+  }
+
+  .svc-tag {
+    scroll-snap-align: center;
+    transform: translateY(calc(var(--svc-y, 0px) * 0.3)) rotate(var(--svc-tilt, 0deg));
   }
 }
