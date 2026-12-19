@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import BrandLogo from "./BrandLogo";
 
 type SiteHeaderProps = {
-  active?: "home" | "jb" | "proyectos";
+  active?: "home" | "jb" | "proyectos" | "marcas";
 };
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
@@ -41,6 +41,13 @@ export default function SiteHeader({ active = "home" }: SiteHeaderProps) {
           onClick={() => setMenuOpen(false)}
         >
           Proyectos
+        </Link>
+        <Link
+          href="/disenos-de-marca"
+          className={active === "marcas" ? "is-current" : undefined}
+          onClick={() => setMenuOpen(false)}
+        >
+          Diseños de Marca
         </Link>
         <Link
           href="/jb"

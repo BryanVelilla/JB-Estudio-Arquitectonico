@@ -108,7 +108,7 @@ export default function ArcProjectsCarousel({ projects }: ArcProjectsCarouselPro
   return (
     <section className="projects-section" id="proyectos">
       <div className="arc-header">
-        <h2>Proyectos realizados</h2>
+        <h2>Proyectos Arquitectónicos</h2>
       </div>
 
       <div

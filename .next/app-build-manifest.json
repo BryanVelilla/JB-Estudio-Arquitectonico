@@ -21,25 +21,15 @@
       "static/chunks/main-app.js",
       "static/chunks/app/admin/panel/page.js"
     ],
-    "/jb/page": [
+    "/disenos-de-marca/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/jb/page.js"
+      "static/chunks/app/disenos-de-marca/page.js"
     ],
-    "/proyectos/page": [
+    "/disenos-de-marca/[slug]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/proyectos/page.js"
-    ],
-    "/proyectos/[slug]/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/proyectos/[slug]/page.js"
-    ],
-    "/_not-found/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/_not-found/page.js"
+      "static/chunks/app/disenos-de-marca/[slug]/page.js"
     ]
   }
 }

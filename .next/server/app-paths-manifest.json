@@ -1,9 +1,10 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/admin/panel/page": "app/admin/panel/page.js",
-  "/proyectos/[slug]/page": "app/proyectos/[slug]/page.js",
   "/admin/page": "app/admin/page.js",
+  "/disenos-de-marca/page": "app/disenos-de-marca/page.js",
+  "/admin/panel/page": "app/admin/panel/page.js",
+  "/api/admin/login/route": "app/api/admin/login/route.js",
   "/api/projects/route": "app/api/projects/route.js",
-  "/proyectos/page": "app/proyectos/page.js"
+  "/disenos-de-marca/[slug]/page": "app/disenos-de-marca/[slug]/page.js",
+  "/api/brands/route": "app/api/brands/route.js"
 }

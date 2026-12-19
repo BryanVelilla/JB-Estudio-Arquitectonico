@@ -5,6 +5,7 @@ import HelixHero from "@/components/hero/HelixHero";
 import BrandLogo from "@/components/layout/BrandLogo";
 import SiteHeader from "@/components/layout/SiteHeader";
 import ArcProjectsCarousel from "@/components/showcase/ArcProjectsCarousel";
+import BrandDesignsSection from "@/components/showcase/BrandDesignsSection";
 import ServicesSection from "@/components/services/ServicesSection";
 import TalkCtaSection from "@/components/contact/TalkCtaSection";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -109,6 +110,8 @@ export default function Home() {
         </section>
 
         <ArcProjectsCarousel projects={heroProjects} />
+
+        <BrandDesignsSection />
 
         <ServicesSection />
 
